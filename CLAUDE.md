@@ -75,6 +75,8 @@ For the expiring-bonds query, show how to view the execution plan before and aft
 
 - Apple Silicon Mac. SQL Server images are amd64 only, so `docker-compose.yml` sets `platform: linux/amd64`.
 - Start the database with `docker compose up -d --wait`. The `sa` password is in `.env` (ignored by Git; see `.env.example`).
+- `dotnet-ef` is a local tool: run `dotnet tool restore` after cloning. Migrations live in `src/SuretyBondTracker.Api/Data/Migrations`.
+- Keep EF Core packages and `dotnet-ef` on the same 10.x version. EF Core 11 exists, so always pin the version when installing.
 
 ## When the project is done
 
@@ -90,5 +92,7 @@ Help write:
 - [x] Solution and API project
 - [x] `Principal` and `Bond` models, Scalar UI at `/scalar` (Development only)
 - [x] SQL Server 2022 in Docker (`docker-compose.yml`)
-- [ ] `DbContext` and first migration
+- [x] EF Core 10.0.16, `BondDbContext`, connection string `BondDb` in user-secrets
+- [ ] First migration (`InitialCreate`) created and applied
+- [ ] Seed data (about 50 bonds)
 - [ ] Remove the weather sample when the first real controller is added
