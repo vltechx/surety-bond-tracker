@@ -23,3 +23,6 @@ Content-Type: application/json
 
 ### Bond summary by type
 GET {{host}}/api/reports/bond-summary
+
+### Bonds expiring in the next 30 days
+GET {{host}}/api/reports/expiring-bonds

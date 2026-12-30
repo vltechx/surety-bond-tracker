@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Linq.Expressions;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using SuretyBondTracker.Api.Data;
@@ -10,31 +9,17 @@ namespace SuretyBondTracker.Api.Services;
 
 public class BondService(BondDbContext db)
 {
-    // An expression rather than a method, so EF Core can turn it into a SQL column list.
-    private static readonly Expression<Func<Bond, BondResponse>> ToResponse = b => new BondResponse(
-        b.Id,
-        b.BondNumber,
-        b.Type,
-        b.PrincipalId,
-        b.Principal!.Name,
-        b.Obligee,
-        b.BondAmount,
-        b.Premium,
-        b.EffectiveDate,
-        b.ExpiryDate,
-        b.Status);
-
     public async Task<IReadOnlyList<BondResponse>> GetAllAsync(CancellationToken cancellationToken) =>
         await db.Bonds
             .OrderBy(b => b.ExpiryDate)
             .ThenBy(b => b.Id)
-            .Select(ToResponse)
+            .Select(BondProjections.ToResponse)
             .ToListAsync(cancellationToken);
 
     public async Task<BondResponse?> GetByIdAsync(int id, CancellationToken cancellationToken) =>
         await db.Bonds
             .Where(b => b.Id == id)
-            .Select(ToResponse)
+            .Select(BondProjections.ToResponse)
             .SingleOrDefaultAsync(cancellationToken);
 
     public async Task<CreateBondResult> CreateAsync(CreateBondRequest request, CancellationToken cancellationToken)
@@ -83,7 +68,7 @@ public class BondService(BondDbContext db)
 
         var created = await db.Bonds
             .Where(b => b.Id == bond.Id)
-            .Select(ToResponse)
+            .Select(BondProjections.ToResponse)
             .SingleAsync(cancellationToken);
         return CreateBondResult.Success(created);
     }

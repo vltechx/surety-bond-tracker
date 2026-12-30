@@ -13,4 +13,10 @@ public class ReportsController(ReportService reportService) : ControllerBase
     public async Task<ActionResult<IReadOnlyList<BondTypeSummary>>> GetBondSummary(
         CancellationToken cancellationToken) =>
         Ok(await reportService.GetSummaryByTypeAsync(cancellationToken));
+
+    /// <summary>Active and Expiring bonds that expire in the next 30 days, soonest first.</summary>
+    [HttpGet("expiring-bonds")]
+    public async Task<ActionResult<IReadOnlyList<BondResponse>>> GetExpiringBonds(
+        CancellationToken cancellationToken) =>
+        Ok(await reportService.GetExpiringAsync(cancellationToken));
 }
