@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using SuretyBondTracker.Api.Data;
+using SuretyBondTracker.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +14,7 @@ builder.Services.AddOpenApi();
 var connectionString = builder.Configuration.GetConnectionString("BondDb")
     ?? throw new InvalidOperationException("Connection string 'BondDb' is not configured.");
 builder.Services.AddDbContext<BondDbContext>(options => options.UseSqlServer(connectionString));
+builder.Services.AddScoped<BondService>();
 
 var app = builder.Build();
 

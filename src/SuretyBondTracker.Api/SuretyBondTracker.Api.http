@@ -1,6 +1,22 @@
-@SuretyBondTracker.Api_HostAddress = http://localhost:5010
+@host = http://localhost:5010
 
-GET {{SuretyBondTracker.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### List bonds
+GET {{host}}/api/bonds
 
-###
+### Get one bond
+GET {{host}}/api/bonds/1
+
+### Create a bond
+POST {{host}}/api/bonds
+Content-Type: application/json
+
+{
+  "bondNumber": "SBT-10001",
+  "type": "Performance",
+  "principalId": 1,
+  "obligee": "City of Riverton",
+  "bondAmount": 250000,
+  "premium": 3750,
+  "effectiveDate": "2027-01-15",
+  "expiryDate": "2028-01-15"
+}

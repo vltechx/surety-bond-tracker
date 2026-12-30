@@ -95,5 +95,7 @@ Help write:
 - [x] EF Core 10.0.16, `BondDbContext`, connection string `BondDb` in user-secrets
 - [x] First migration (`InitialCreate`) created and applied
 - [x] Seed data: `DevelopmentDataSeeder` runs at startup in Development and only fills an empty database
-- [ ] Bond service, DTOs and controller
-- [ ] Remove the weather sample when the first real controller is added
+- [x] Bond endpoints: list, get by ID, create (`BondService` returns a `CreateBondResult`; the controller maps errors to 400 or 409)
+- [ ] Report: `usp_BondSummaryByType` called from EF Core
+- [ ] Expiring-bonds query, with execution plan before and after the index
+- [x] Weather sample removed
