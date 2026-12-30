@@ -93,6 +93,7 @@ Help write:
 - [x] `Principal` and `Bond` models, Scalar UI at `/scalar` (Development only)
 - [x] SQL Server 2022 in Docker (`docker-compose.yml`)
 - [x] EF Core 10.0.16, `BondDbContext`, connection string `BondDb` in user-secrets
-- [ ] First migration (`InitialCreate`) created and applied
-- [ ] Seed data (about 50 bonds)
+- [x] First migration (`InitialCreate`) created and applied
+- [x] Seed data: `DevelopmentDataSeeder` runs at startup in Development and only fills an empty database
+- [ ] Bond service, DTOs and controller
 - [ ] Remove the weather sample when the first real controller is added

@@ -21,6 +21,10 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
     app.MapScalarApiReference();
+
+    // DbContext is scoped to a request. There is no request at startup, so create a scope by hand.
+    await using var scope = app.Services.CreateAsyncScope();
+    await DevelopmentDataSeeder.SeedAsync(scope.ServiceProvider.GetRequiredService<BondDbContext>());
 }
 
 app.UseHttpsRedirection();
