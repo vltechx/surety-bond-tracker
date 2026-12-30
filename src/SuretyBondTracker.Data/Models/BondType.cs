@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace SuretyBondTracker.Api.Models;
+namespace SuretyBondTracker.Data.Models;
 
 [JsonConverter(typeof(JsonStringEnumConverter<BondType>))]
 public enum BondType

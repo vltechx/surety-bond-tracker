@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace SuretyBondTracker.Api.Data.Migrations
+namespace SuretyBondTracker.Data.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCreate : Migration

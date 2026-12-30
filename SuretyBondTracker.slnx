@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/SuretyBondTracker.Api/SuretyBondTracker.Api.csproj" />
+    <Project Path="src/SuretyBondTracker.Data/SuretyBondTracker.Data.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/SuretyBondTracker.Api.Tests/SuretyBondTracker.Api.Tests.csproj" />

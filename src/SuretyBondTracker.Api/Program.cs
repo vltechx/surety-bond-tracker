@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using SuretyBondTracker.Api.Data;
 using SuretyBondTracker.Api.Services;
+using SuretyBondTracker.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 

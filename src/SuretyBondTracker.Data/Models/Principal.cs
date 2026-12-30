@@ -1,4 +1,4 @@
-namespace SuretyBondTracker.Api.Models;
+namespace SuretyBondTracker.Data.Models;
 
 /// <summary>The contractor who buys the bond.</summary>
 public class Principal

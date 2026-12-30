@@ -2,7 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using Microsoft.AspNetCore.Mvc;
 using SuretyBondTracker.Api.Dtos;
-using SuretyBondTracker.Api.Models;
+using SuretyBondTracker.Data.Models;
 
 namespace SuretyBondTracker.Api.Tests;
 

@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace SuretyBondTracker.Api.Data.Migrations
+namespace SuretyBondTracker.Data.Migrations
 {
     /// <inheritdoc />
     public partial class AddExpiringBondsIndex : Migration

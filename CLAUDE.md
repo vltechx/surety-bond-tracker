@@ -33,14 +33,15 @@ Build and run everything locally first. Move to Azure only once the API and test
 
 ```
 SuretyBondTracker.slnx            solution file
-src/SuretyBondTracker.Api/        controllers, services, DTOs, EF Core
+src/SuretyBondTracker.Api/        controllers, services, DTOs
+src/SuretyBondTracker.Data/       entities, DbContext, migrations (shared by the API and the Function)
 src/SuretyBondTracker.Functions/  daily job
 tests/SuretyBondTracker.Api.Tests/
 sql/tuning/                       data load, measuring script and results for the tuning exercise
 web/                              Angular app
 ```
 
-The API is one project organised by folders, not split into Domain/Application/Infrastructure. Revisit if the Function needs to share the data code.
+The API is one project organised by folders. Only the database code is split out, because the Function shares it.
 
 ## Working rules
 
@@ -76,7 +77,7 @@ For the expiring-bonds query, show how to view the execution plan before and aft
 
 - Apple Silicon Mac. SQL Server images are amd64 only, so `docker-compose.yml` sets `platform: linux/amd64`.
 - Start the database with `docker compose up -d --wait`. The `sa` password is in `.env` (ignored by Git; see `.env.example`).
-- `dotnet-ef` is a local tool: run `dotnet tool restore` after cloning. Migrations live in `src/SuretyBondTracker.Api/Data/Migrations`.
+- `dotnet-ef` is a local tool: run `dotnet tool restore` after cloning. Migrations live in `src/SuretyBondTracker.Data/Migrations`; run `dotnet ef` with `--project src/SuretyBondTracker.Data --startup-project src/SuretyBondTracker.Api`.
 - Keep EF Core packages and `dotnet-ef` on the same 10.x version. EF Core 11 exists, so always pin the version when installing.
 
 ## When the project is done
@@ -102,5 +103,6 @@ Help write:
 - [x] Tuning: record "before" numbers in `sql/tuning/RESULTS.md` (uses a separate `SuretyBondTracker_Tuning` database)
 - [x] Tuning: filtered index `IX_Bonds_ExpiryDate_Open` (its filter must match the report's status condition)
 - [x] Integration tests with `WebApplicationFactory` (`dotnet test`; needs the SQL Server container; recreates `SuretyBondTracker_Tests` on every run)
+- [x] Database code moved to the shared `SuretyBondTracker.Data` project
 - [ ] Daily job as an Azure Function, running locally
 - [x] Weather sample removed

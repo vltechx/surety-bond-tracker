@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using SuretyBondTracker.Api.Models;
+using SuretyBondTracker.Data.Models;
 
 namespace SuretyBondTracker.Api.Dtos;
 

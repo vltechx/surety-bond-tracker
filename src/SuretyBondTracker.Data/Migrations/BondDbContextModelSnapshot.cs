@@ -3,20 +3,17 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
-using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using SuretyBondTracker.Api.Data;
+using SuretyBondTracker.Data;
 
 #nullable disable
 
-namespace SuretyBondTracker.Api.Data.Migrations
+namespace SuretyBondTracker.Data.Migrations
 {
     [DbContext(typeof(BondDbContext))]
-    [Migration("20261230193632_AddExpiringBondsIndex")]
-    partial class AddExpiringBondsIndex
+    partial class BondDbContextModelSnapshot : ModelSnapshot
     {
-        /// <inheritdoc />
-        protected override void BuildTargetModel(ModelBuilder modelBuilder)
+        protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -25,7 +22,7 @@ namespace SuretyBondTracker.Api.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("SuretyBondTracker.Api.Models.Bond", b =>
+            modelBuilder.Entity("SuretyBondTracker.Data.Models.Bond", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -86,7 +83,7 @@ namespace SuretyBondTracker.Api.Data.Migrations
                     b.ToTable("Bonds");
                 });
 
-            modelBuilder.Entity("SuretyBondTracker.Api.Models.Principal", b =>
+            modelBuilder.Entity("SuretyBondTracker.Data.Models.Principal", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -113,9 +110,9 @@ namespace SuretyBondTracker.Api.Data.Migrations
                     b.ToTable("Principals");
                 });
 
-            modelBuilder.Entity("SuretyBondTracker.Api.Models.Bond", b =>
+            modelBuilder.Entity("SuretyBondTracker.Data.Models.Bond", b =>
                 {
-                    b.HasOne("SuretyBondTracker.Api.Models.Principal", "Principal")
+                    b.HasOne("SuretyBondTracker.Data.Models.Principal", "Principal")
                         .WithMany("Bonds")
                         .HasForeignKey("PrincipalId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -124,7 +121,7 @@ namespace SuretyBondTracker.Api.Data.Migrations
                     b.Navigation("Principal");
                 });
 
-            modelBuilder.Entity("SuretyBondTracker.Api.Models.Principal", b =>
+            modelBuilder.Entity("SuretyBondTracker.Data.Models.Principal", b =>
                 {
                     b.Navigation("Bonds");
                 });

@@ -4,7 +4,7 @@ using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using SuretyBondTracker.Api.Data;
+using SuretyBondTracker.Data;
 
 namespace SuretyBondTracker.Api.Tests;
 

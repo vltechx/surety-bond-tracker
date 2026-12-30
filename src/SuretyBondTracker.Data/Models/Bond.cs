@@ -1,4 +1,4 @@
-namespace SuretyBondTracker.Api.Models;
+namespace SuretyBondTracker.Data.Models;
 
 public class Bond
 {

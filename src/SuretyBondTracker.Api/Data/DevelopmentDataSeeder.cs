@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
-using SuretyBondTracker.Api.Models;
+using SuretyBondTracker.Data;
+using SuretyBondTracker.Data.Models;
 
 namespace SuretyBondTracker.Api.Data;
 

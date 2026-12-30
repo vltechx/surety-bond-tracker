@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using SuretyBondTracker.Api.Models;
+using SuretyBondTracker.Data.Models;
 
-namespace SuretyBondTracker.Api.Data;
+namespace SuretyBondTracker.Data;
 
 public class BondDbContext(DbContextOptions<BondDbContext> options) : DbContext(options)
 {

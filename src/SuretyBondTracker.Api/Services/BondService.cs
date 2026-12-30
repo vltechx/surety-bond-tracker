@@ -1,9 +1,9 @@
 using System.Globalization;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
-using SuretyBondTracker.Api.Data;
 using SuretyBondTracker.Api.Dtos;
-using SuretyBondTracker.Api.Models;
+using SuretyBondTracker.Data;
+using SuretyBondTracker.Data.Models;
 
 namespace SuretyBondTracker.Api.Services;
 
