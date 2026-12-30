@@ -73,7 +73,8 @@ For the expiring-bonds query, show how to view the execution plan before and aft
 
 ## Local environment
 
-- Apple Silicon Mac. SQL Server images are amd64 only, so run them with `--platform linux/amd64`.
+- Apple Silicon Mac. SQL Server images are amd64 only, so `docker-compose.yml` sets `platform: linux/amd64`.
+- Start the database with `docker compose up -d --wait`. The `sa` password is in `.env` (ignored by Git; see `.env.example`).
 
 ## When the project is done
 
@@ -88,5 +89,6 @@ Help write:
 - [x] `.gitignore`, `LICENSE`, `CLAUDE.md`
 - [x] Solution and API project
 - [x] `Principal` and `Bond` models, Scalar UI at `/scalar` (Development only)
-- [ ] SQL Server in Docker, `DbContext` and first migration
+- [x] SQL Server 2022 in Docker (`docker-compose.yml`)
+- [ ] `DbContext` and first migration
 - [ ] Remove the weather sample when the first real controller is added
