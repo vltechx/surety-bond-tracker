@@ -20,3 +20,6 @@ Content-Type: application/json
   "effectiveDate": "2027-01-15",
   "expiryDate": "2028-01-15"
 }
+
+### Bond summary by type
+GET {{host}}/api/reports/bond-summary
