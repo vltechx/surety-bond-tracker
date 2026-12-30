@@ -2,4 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/SuretyBondTracker.Api/SuretyBondTracker.Api.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SuretyBondTracker.Api.Tests/SuretyBondTracker.Api.Tests.csproj" />
+  </Folder>
 </Solution>

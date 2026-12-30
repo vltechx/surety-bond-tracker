@@ -101,5 +101,6 @@ Help write:
 - [x] Expiring-bonds report at `GET /api/reports/expiring-bonds`
 - [x] Tuning: record "before" numbers in `sql/tuning/RESULTS.md` (uses a separate `SuretyBondTracker_Tuning` database)
 - [x] Tuning: filtered index `IX_Bonds_ExpiryDate_Open` (its filter must match the report's status condition)
-- [ ] Integration tests with `WebApplicationFactory`
+- [x] Integration tests with `WebApplicationFactory` (`dotnet test`; needs the SQL Server container; recreates `SuretyBondTracker_Tests` on every run)
+- [ ] Daily job as an Azure Function, running locally
 - [x] Weather sample removed
