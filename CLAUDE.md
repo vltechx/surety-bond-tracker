@@ -1,0 +1,89 @@
+# Surety Bond Tracker
+
+A small, realistic practice project for learning C#/.NET, SQL Server and Azure by building and deploying it.
+The owner is a senior engineer, strongest in Angular/TypeScript, with older C#, Java and C++.
+Coach through each step; understanding matters more than speed. All data is made up.
+
+Public repo: `vltechx/surety-bond-tracker` (MIT). The local folder is named `bond-tracker`.
+
+## Domain
+
+- **Principal** (the contractor who buys the bond): Id, Name, State, ApprovedLimit.
+- **Bond**: Id, BondNumber (unique), Type (Bid, Performance, Payment), PrincipalId, Obligee, BondAmount, Premium, EffectiveDate, ExpiryDate, Status (Active, Expiring, Expired, Cancelled).
+- **Business rule:** a new bond's BondAmount can't exceed its principal's ApprovedLimit. Return 400 with a clear message.
+- **Report:** premium total and bond count by Type, plus bonds expiring in the next 30 days.
+- **Daily job:** marks Active bonds that expire within 30 days as Expiring.
+
+## Stack, in build order
+
+1. ASP.NET Core Web API on .NET 10: controllers (not minimal APIs), DTOs, validation, OpenAPI document plus Scalar UI.
+2. EF Core with SQL Server: code-first migrations, seed data (about 50 bonds).
+3. Stored procedure `usp_BondSummaryByType` called from EF Core, and one indexed query for expiring bonds.
+4. xUnit integration tests using `WebApplicationFactory`.
+5. Local SQL Server in Docker for development. Set up before the first migration, because step 2 needs it.
+6. Azure, one resource group: Azure SQL Database (free serverless offer), App Service F1 for the API, Azure Functions (.NET isolated worker, timer trigger) for the daily job.
+7. GitHub Actions: build, test, deploy on push to main.
+8. Angular app (latest, standalone components): bond list, bond form, report page.
+
+Build and run everything locally first. Move to Azure only once the API and tests work.
+
+**Stretch, only if asked:** Service Bus queue (API publishes BondCreated, a Function consumes it), Key Vault, managed identity to Azure SQL, Application Insights.
+
+## Folder layout
+
+```
+SuretyBondTracker.slnx            solution file
+src/SuretyBondTracker.Api/        controllers, services, DTOs, EF Core
+src/SuretyBondTracker.Functions/  daily job
+tests/SuretyBondTracker.Api.Tests/
+web/                              Angular app
+```
+
+The API is one project organised by folders, not split into Domain/Application/Infrastructure. Revisit if the Function needs to share the data code.
+
+## Working rules
+
+- Work in small steps, one at a time. Before each: 2-3 plain sentences on what and why. After each: show what changed, give the command to run, and **wait for an OK**.
+- Prefer that the owner runs commands. Give the exact command and the expected output.
+- Explain each new C#/.NET or Azure concept the first time it appears, by comparison with Angular, NgRx, Node/Express or Java/Spring Boot.
+- Suggest a clear commit message after each working step. The owner runs the commit.
+- Don't add features, packages or Azure services that weren't asked for. For judgment calls, give options and a recommendation, then let the owner choose.
+- Keep this file up to date, including the status below.
+
+## Code conventions
+
+- A service layer sits between controllers and EF Core.
+- Async all the way.
+- Never return database entities from the API; use DTOs.
+- Nullable reference types on.
+
+## Secrets
+
+Never put secrets or connection strings in code or git. Use user-secrets locally and App Service settings in Azure.
+
+## SQL tuning
+
+For the expiring-bonds query, show how to view the execution plan before and after adding the index, and have the owner note the numbers (logical reads as well as elapsed time).
+
+## Azure
+
+- Before creating anything: remind the owner to set a budget alert, and state the expected cost (should be $0 within free limits).
+- Prefer Azure CLI commands the owner can read and run.
+- At the end, show how to delete the resource group.
+
+## Local environment
+
+- Apple Silicon Mac. SQL Server images are amd64 only, so run them with `--platform linux/amd64`.
+
+## When the project is done
+
+Help write:
+1. A two-sentence description to say in an interview.
+2. A short README with a Mermaid architecture diagram: Angular → ASP.NET Core API on App Service → EF Core → Azure SQL, plus the timer Function.
+3. Three likely interviewer questions with honest answers.
+
+## Status
+
+- [x] Toolchain checked (Azure CLI and Functions Core Tools still to install)
+- [x] `.gitignore`, `LICENSE`, `CLAUDE.md`
+- [ ] Solution and API project
