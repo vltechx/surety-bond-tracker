@@ -86,4 +86,7 @@ Help write:
 
 - [x] Toolchain checked (Azure CLI and Functions Core Tools still to install)
 - [x] `.gitignore`, `LICENSE`, `CLAUDE.md`
-- [ ] Solution and API project
+- [x] Solution and API project
+- [x] `Principal` and `Bond` models, Scalar UI at `/scalar` (Development only)
+- [ ] SQL Server in Docker, `DbContext` and first migration
+- [ ] Remove the weather sample when the first real controller is added
