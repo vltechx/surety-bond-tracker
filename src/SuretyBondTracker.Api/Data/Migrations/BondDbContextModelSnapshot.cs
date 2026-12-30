@@ -72,6 +72,12 @@ namespace SuretyBondTracker.Api.Data.Migrations
                     b.HasIndex("BondNumber")
                         .IsUnique();
 
+                    b.HasIndex("ExpiryDate")
+                        .HasDatabaseName("IX_Bonds_ExpiryDate_Open")
+                        .HasFilter("[Status] IN (N'Active', N'Expiring')");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex("ExpiryDate"), new[] { "BondNumber", "Type", "PrincipalId", "Obligee", "BondAmount", "Premium", "EffectiveDate", "Status" });
+
                     b.HasIndex("PrincipalId");
 
                     b.ToTable("Bonds");

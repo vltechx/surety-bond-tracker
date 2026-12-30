@@ -31,6 +31,23 @@ public class BondDbContext(DbContextOptions<BondDbContext> options) : DbContext(
             bond.Property(b => b.BondAmount).HasPrecision(18, 2);
             bond.Property(b => b.Premium).HasPrecision(18, 2);
 
+            // For the expiring-bonds report. Holds only the bonds the report can return, with every column it needs.
+            // The filter must match the report's status condition, or SQL Server won't use this index.
+            bond.HasIndex(b => b.ExpiryDate)
+                .HasDatabaseName("IX_Bonds_ExpiryDate_Open")
+                .HasFilter("[Status] IN (N'Active', N'Expiring')")
+                .IncludeProperties(b => new
+                {
+                    b.BondNumber,
+                    b.Type,
+                    b.PrincipalId,
+                    b.Obligee,
+                    b.BondAmount,
+                    b.Premium,
+                    b.EffectiveDate,
+                    b.Status
+                });
+
             // A principal that still has bonds can't be deleted.
             bond.HasOne(b => b.Principal)
                 .WithMany(p => p.Bonds)

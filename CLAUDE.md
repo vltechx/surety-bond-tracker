@@ -99,6 +99,7 @@ Help write:
 - [x] Bond endpoints: list, get by ID, create (`BondService` returns a `CreateBondResult`; the controller maps errors to 400 or 409)
 - [x] Report: `usp_BondSummaryByType` called from EF Core at `GET /api/reports/bond-summary` (leaves out Cancelled bonds)
 - [x] Expiring-bonds report at `GET /api/reports/expiring-bonds`
-- [ ] Tuning: record "before" numbers in `sql/tuning/RESULTS.md` (uses a separate `SuretyBondTracker_Tuning` database)
-- [ ] Tuning: add the index and record "after" numbers
+- [x] Tuning: record "before" numbers in `sql/tuning/RESULTS.md` (uses a separate `SuretyBondTracker_Tuning` database)
+- [x] Tuning: filtered index `IX_Bonds_ExpiryDate_Open` (its filter must match the report's status condition)
+- [ ] Integration tests with `WebApplicationFactory`
 - [x] Weather sample removed
