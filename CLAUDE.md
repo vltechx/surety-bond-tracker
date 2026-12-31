@@ -12,7 +12,7 @@ Public repo: `vltechx/surety-bond-tracker` (MIT). The local folder is named `bon
 - **Bond**: Id, BondNumber (unique), Type (Bid, Performance, Payment), PrincipalId, Obligee, BondAmount, Premium, EffectiveDate, ExpiryDate, Status (Active, Expiring, Expired, Cancelled).
 - **Business rule:** a new bond's BondAmount can't exceed its principal's ApprovedLimit. Return 400 with a clear message.
 - **Report:** premium total and bond count by Type, plus bonds expiring in the next 30 days.
-- **Daily job:** marks Active bonds that expire within 30 days as Expiring.
+- **Daily job:** marks Active bonds that expire within 30 days as Expiring, and Active or Expiring bonds past their expiry date as Expired.
 
 ## Stack, in build order
 
@@ -78,6 +78,8 @@ For the expiring-bonds query, show how to view the execution plan before and aft
 - Apple Silicon Mac. SQL Server images are amd64 only, so `docker-compose.yml` sets `platform: linux/amd64`.
 - Start the database with `docker compose up -d --wait`. The `sa` password is in `.env` (ignored by Git; see `.env.example`).
 - `dotnet-ef` is a local tool: run `dotnet tool restore` after cloning. Migrations live in `src/SuretyBondTracker.Data/Migrations`; run `dotnet ef` with `--project src/SuretyBondTracker.Data --startup-project src/SuretyBondTracker.Api`.
+- Functions: `func start` in `src/SuretyBondTracker.Functions` (Core Tools come from npm). Needs Azurite from `docker-compose.yml`, the user-secrets shared with the API, and this untracked `local.settings.json`:
+  `{ "IsEncrypted": false, "Values": { "AzureWebJobsStorage": "UseDevelopmentStorage=true", "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated" } }`
 - Keep EF Core packages and `dotnet-ef` on the same 10.x version. EF Core 11 exists, so always pin the version when installing.
 
 ## When the project is done
@@ -89,7 +91,7 @@ Help write:
 
 ## Status
 
-- [x] Toolchain checked (Azure CLI and Functions Core Tools still to install)
+- [x] Toolchain checked (Azure CLI still to install)
 - [x] `.gitignore`, `LICENSE`, `CLAUDE.md`
 - [x] Solution and API project
 - [x] `Principal` and `Bond` models, Scalar UI at `/scalar` (Development only)
@@ -104,5 +106,6 @@ Help write:
 - [x] Tuning: filtered index `IX_Bonds_ExpiryDate_Open` (its filter must match the report's status condition)
 - [x] Integration tests with `WebApplicationFactory` (`dotnet test`; needs the SQL Server container; recreates `SuretyBondTracker_Tests` on every run)
 - [x] Database code moved to the shared `SuretyBondTracker.Data` project
-- [ ] Daily job as an Azure Function, running locally
+- [x] Daily job as an Azure Function, running locally (rules in `BondStatusUpdater`, in the Data project)
+- [ ] Azure: account, budget alert, resource group, SQL Database, App Service, Function app
 - [x] Weather sample removed

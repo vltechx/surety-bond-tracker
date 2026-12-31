@@ -18,5 +18,14 @@ services:
       retries: 10
       start_period: 30s
 
+  # Local stand-in for Azure Storage. The Functions timer keeps its schedule here.
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:3.38.0
+    ports:
+      - "127.0.0.1:10000:10000" # blobs only
+    volumes:
+      - azurite-data:/data
+
 volumes:
   sqlserver-data:
+  azurite-data:

@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/SuretyBondTracker.Api/SuretyBondTracker.Api.csproj" />
     <Project Path="src/SuretyBondTracker.Data/SuretyBondTracker.Data.csproj" />
+    <Project Path="src/SuretyBondTracker.Functions/SuretyBondTracker.Functions.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/SuretyBondTracker.Api.Tests/SuretyBondTracker.Api.Tests.csproj" />

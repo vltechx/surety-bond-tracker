@@ -2,6 +2,9 @@ namespace SuretyBondTracker.Data.Models;
 
 public class Bond
 {
+    /// <summary>A bond counts as expiring when it expires within this many days.</summary>
+    public const int ExpiringWindowDays = 30;
+
     public int Id { get; set; }
 
     public required string BondNumber { get; set; }
