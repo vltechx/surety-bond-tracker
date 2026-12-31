@@ -1,0 +1,54 @@
+<h1>Report</h1>
+
+<section>
+  <h2>Premium by bond type</h2>
+  <p>Cancelled bonds are left out.</p>
+
+  @if (summary.hasValue()) {
+    <div class="table-wrap summary">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Type</th>
+            <th scope="col" class="number">Bonds</th>
+            <th scope="col" class="number">Total premium</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of summary.value(); track row.type) {
+            <tr>
+              <td>{{ row.type }}</td>
+              <td class="number">{{ row.bondCount }}</td>
+              <td class="number">{{ row.totalPremium | currency }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="3">There are no bonds to report on.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else if (summary.error()) {
+    <p role="alert">The summary could not be loaded.</p>
+    <button type="button" (click)="summary.reload()">Try again</button>
+  } @else {
+    <p role="status">Loading summary…</p>
+  }
+</section>
+
+<section>
+  <h2>Expiring in the next 30 days</h2>
+
+  @if (expiring.hasValue()) {
+    <app-bond-table
+      [bonds]="expiring.value()"
+      emptyMessage="No bonds expire in the next 30 days."
+    />
+  } @else if (expiring.error()) {
+    <p role="alert">The expiring bonds could not be loaded.</p>
+    <button type="button" (click)="expiring.reload()">Try again</button>
+  } @else {
+    <p role="status">Loading expiring bonds…</p>
+  }
+</section>

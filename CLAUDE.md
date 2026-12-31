@@ -119,5 +119,6 @@ Help write:
 - [x] API live on `app-bond-tracker-180f85` with sample data, limited to the owner's IP address
 - [x] Daily job live on `func-bond-tracker-180f85` (Flex Consumption, no Application Insights, so no logs in Azure)
 - [x] GitHub Actions: `.github/workflows/deploy.yml` builds, tests and deploys on push to `main`
-- [ ] Angular app: project created in `web/`, then bond list, bond form, report page, hosting
+- [x] Angular pages: bond list, bond form (uses `GET /api/principals`), report; the list and report share `BondTable`
+- [ ] Angular hosting: the API serves the built files (one site, no CORS), and the pipeline builds and tests `web/`
 - [x] Weather sample removed

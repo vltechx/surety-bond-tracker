@@ -21,3 +21,29 @@ body {
   opacity: 0.6;
   cursor: default;
 }
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+th,
+td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #dde2e8;
+}
+
+th {
+  background: #f3f5f8;
+}
+
+.number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

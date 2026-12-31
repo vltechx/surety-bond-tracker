@@ -1,12 +1,12 @@
-import { CurrencyPipe, DatePipe } from '@angular/common';
 import { httpResource } from '@angular/common/http';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Bond } from '../bond';
+import { BondTable } from '../bond-table/bond-table';
 
 @Component({
   selector: 'app-bond-list',
-  imports: [CurrencyPipe, DatePipe, RouterLink],
+  imports: [BondTable, RouterLink],
   templateUrl: './bond-list.html',
   styleUrl: './bond-list.css',
 })

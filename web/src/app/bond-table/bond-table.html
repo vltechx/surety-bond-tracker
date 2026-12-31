@@ -1,0 +1,36 @@
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Bond number</th>
+        <th scope="col">Type</th>
+        <th scope="col">Principal</th>
+        <th scope="col">Obligee</th>
+        <th scope="col" class="number">Amount</th>
+        <th scope="col" class="number">Premium</th>
+        <th scope="col">Expires</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (bond of bonds(); track bond.id) {
+        <tr>
+          <td>{{ bond.bondNumber }}</td>
+          <td>{{ bond.type }}</td>
+          <td>{{ bond.principalName }}</td>
+          <td>{{ bond.obligee }}</td>
+          <td class="number">{{ bond.bondAmount | currency }}</td>
+          <td class="number">{{ bond.premium | currency }}</td>
+          <td>{{ bond.expiryDate | date: 'mediumDate' }}</td>
+          <td>
+            <span class="status" [class]="bond.status.toLowerCase()">{{ bond.status }}</span>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="8">{{ emptyMessage() }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
