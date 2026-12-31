@@ -87,6 +87,7 @@ For the expiring-bonds query, show how to view the execution plan before and aft
 - Functions: `func start` in `src/SuretyBondTracker.Functions` (Core Tools come from npm). Needs Azurite from `docker-compose.yml`, the user-secrets shared with the API, and this untracked `local.settings.json`:
   `{ "IsEncrypted": false, "Values": { "AzureWebJobsStorage": "UseDevelopmentStorage=true", "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated" } }`
 - Angular: `cd web && nvm use && npm start` (Node 24 from `web/.nvmrc`; the Functions tools stay on Node 22.16.0). `web/proxy.conf.json` sends `/api` to the local API on port 5010.
+- To run the app as Azure does, on one address: `npm run build` in `web/`, then `dotnet run --project src/SuretyBondTracker.Api -- --webroot ../../web/dist/bond-tracker-web/browser` and open port 5010.
 - Keep EF Core packages and `dotnet-ef` on the same 10.x version. EF Core 11 exists, so always pin the version when installing.
 
 ## When the project is done
@@ -120,5 +121,5 @@ Help write:
 - [x] Daily job live on `func-bond-tracker-180f85` (Flex Consumption, no Application Insights, so no logs in Azure)
 - [x] GitHub Actions: `.github/workflows/deploy.yml` builds, tests and deploys on push to `main`
 - [x] Angular pages: bond list, bond form (uses `GET /api/principals`), report; the list and report share `BondTable`
-- [ ] Angular hosting: the API serves the built files (one site, no CORS), and the pipeline builds and tests `web/`
+- [x] Angular hosting: the API serves the built files (one site, no CORS), and the pipeline builds and tests `web/`
 - [x] Weather sample removed

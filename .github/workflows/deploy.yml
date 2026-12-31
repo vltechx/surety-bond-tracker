@@ -26,6 +26,19 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: web/.nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Build and test Angular app
+        working-directory: web
+        run: |
+          npm ci
+          npm test -- --watch=false
+          npm run build
+
       - name: Build
         run: dotnet build --configuration Release
 
@@ -45,6 +58,8 @@ jobs:
         run: |
           dotnet publish src/SuretyBondTracker.Api --configuration Release --no-build --output publish/api
           dotnet publish src/SuretyBondTracker.Functions --configuration Release --no-build --output publish/functions
+          # The API serves the Angular app from its wwwroot folder.
+          cp -r web/dist/bond-tracker-web/browser publish/api/wwwroot
           (cd publish/api && zip -qr ../api.zip .)
           (cd publish/functions && zip -qr ../functions.zip .)
 

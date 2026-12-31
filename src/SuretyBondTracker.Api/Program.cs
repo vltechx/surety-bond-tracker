@@ -36,8 +36,21 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+// The built Angular app. The pipeline puts it in wwwroot; it is missing during local development.
+app.UseStaticFiles();
+
 app.UseAuthorization();
 
 app.MapControllers();
+
+// An unknown API address must stay a 404, not turn into the Angular page below.
+app.MapFallback("/api/{**path}", () => Results.NotFound());
+
+// Any other address, such as /report, is an Angular route: send index.html and let the browser show the page.
+// Never reuse a stored index.html without checking, because it names the script files of one specific build.
+app.MapFallbackToFile("index.html", new StaticFileOptions
+{
+    OnPrepareResponse = file => file.Context.Response.Headers.CacheControl = "no-cache"
+});
 
 app.Run();
