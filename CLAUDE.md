@@ -75,6 +75,9 @@ For the expiring-bonds query, show how to view the execution plan before and aft
 - Everything is in `rg-bond-tracker`, region **West US 3**: the trial account can't create SQL databases in most other US regions, and has no F1 quota in Central US.
 - The server name and admin password are in `.env` (`AZURE_SQL_SERVER`, `AZURE_SQL_PASSWORD`). The admin login is `bondadmin`.
 - The SQL firewall rule `my-mac` holds the owner's IP address. Update it when the address changes.
+- The API's access restriction `my-mac` also holds the owner's IP address.
+- GitHub Actions signs in as the managed identity `id-github-deploy` (OIDC, no stored password). The repo uses GitHub's immutable subject format, which includes the owner and repo IDs.
+- The pipeline doesn't run migrations. Apply them to Azure by hand, before pushing code that needs them.
 
 ## Local environment
 
@@ -112,6 +115,8 @@ Help write:
 - [x] Daily job as an Azure Function, running locally (rules in `BondStatusUpdater`, in the Data project)
 - [x] Azure: account (free trial), budget alert, resource group, App Service plan F1, SQL Database with migrations applied
 - [x] `EnableRetryOnFailure` in the API and the Function, because the free database pauses when idle
-- [ ] Azure: load the sample data (run the API once locally against Azure), web app limited to the owner's IP address, deploy
-- [ ] Azure: Function app
+- [x] API live on `app-bond-tracker-180f85` with sample data, limited to the owner's IP address
+- [x] Daily job live on `func-bond-tracker-180f85` (Flex Consumption, no Application Insights, so no logs in Azure)
+- [ ] GitHub Actions: `.github/workflows/deploy.yml` written; needs the Azure identity, the three GitHub secrets and a first successful run
+- [ ] Angular app
 - [x] Weather sample removed
