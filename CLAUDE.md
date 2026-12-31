@@ -72,6 +72,9 @@ For the expiring-bonds query, show how to view the execution plan before and aft
 - Before creating anything: remind the owner to set a budget alert, and state the expected cost (should be $0 within free limits).
 - Prefer Azure CLI commands the owner can read and run.
 - At the end, show how to delete the resource group.
+- Everything is in `rg-bond-tracker`, region **West US 3**: the trial account can't create SQL databases in most other US regions, and has no F1 quota in Central US.
+- The server name and admin password are in `.env` (`AZURE_SQL_SERVER`, `AZURE_SQL_PASSWORD`). The admin login is `bondadmin`.
+- The SQL firewall rule `my-mac` holds the owner's IP address. Update it when the address changes.
 
 ## Local environment
 
@@ -91,7 +94,7 @@ Help write:
 
 ## Status
 
-- [x] Toolchain checked (Azure CLI still to install)
+- [x] Toolchain checked
 - [x] `.gitignore`, `LICENSE`, `CLAUDE.md`
 - [x] Solution and API project
 - [x] `Principal` and `Bond` models, Scalar UI at `/scalar` (Development only)
@@ -107,5 +110,8 @@ Help write:
 - [x] Integration tests with `WebApplicationFactory` (`dotnet test`; needs the SQL Server container; recreates `SuretyBondTracker_Tests` on every run)
 - [x] Database code moved to the shared `SuretyBondTracker.Data` project
 - [x] Daily job as an Azure Function, running locally (rules in `BondStatusUpdater`, in the Data project)
-- [ ] Azure: account, budget alert, resource group, SQL Database, App Service, Function app
+- [x] Azure: account (free trial), budget alert, resource group, App Service plan F1, SQL Database with migrations applied
+- [x] `EnableRetryOnFailure` in the API and the Function, because the free database pauses when idle
+- [ ] Azure: load the sample data (run the API once locally against Azure), web app limited to the owner's IP address, deploy
+- [ ] Azure: Function app
 - [x] Weather sample removed
