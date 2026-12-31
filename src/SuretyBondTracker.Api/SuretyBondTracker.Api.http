@@ -21,6 +21,9 @@ Content-Type: application/json
   "expiryDate": "2028-01-15"
 }
 
+### List principals
+GET {{host}}/api/principals
+
 ### Bond summary by type
 GET {{host}}/api/reports/bond-summary
 

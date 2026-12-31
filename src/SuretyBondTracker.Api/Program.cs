@@ -18,6 +18,7 @@ var connectionString = builder.Configuration.GetConnectionString("BondDb")
 builder.Services.AddDbContext<BondDbContext>(options =>
     options.UseSqlServer(connectionString, sql => sql.EnableRetryOnFailure()));
 builder.Services.AddScoped<BondService>();
+builder.Services.AddScoped<PrincipalService>();
 builder.Services.AddScoped<ReportService>();
 
 var app = builder.Build();

@@ -1,5 +1,6 @@
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Bond } from '../bond';
 import { BondList } from './bond-list';
 
@@ -19,7 +20,7 @@ const bond: Bond = {
 
 describe('BondList', () => {
   function setUp() {
-    TestBed.configureTestingModule({ providers: [provideHttpClientTesting()] });
+    TestBed.configureTestingModule({ providers: [provideHttpClientTesting(), provideRouter([])] });
     const fixture = TestBed.createComponent(BondList);
     fixture.detectChanges();
     const request = TestBed.inject(HttpTestingController).expectOne('/api/bonds');

@@ -1,0 +1,114 @@
+<h1>New bond</h1>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+  <div class="field">
+    <label for="bondNumber">Bond number</label>
+    <input
+      id="bondNumber"
+      formControlName="bondNumber"
+      type="text"
+      maxlength="30"
+      aria-describedby="bondNumber-error"
+    />
+    <span class="error" id="bondNumber-error">{{ fieldError('bondNumber') }}</span>
+  </div>
+  <div class="field">
+    <label for="type">Type</label>
+    <select id="type" formControlName="type" aria-describedby="type-error">
+      <option [ngValue]="null" disabled>Choose a type</option>
+      @for (type of bondTypes; track type) {
+        <option [ngValue]="type">{{ type }}</option>
+      }
+    </select>
+    <span class="error" id="type-error">{{ fieldError('type') }}</span>
+  </div>
+  <div class="field">
+    <label for="principalId">Principal</label>
+    <select id="principalId" formControlName="principalId" aria-describedby="principalId-error">
+      <option [ngValue]="null" disabled>Choose a principal</option>
+      @if (principals.hasValue()) {
+        @for (principal of principals.value(); track principal.id) {
+          <option [ngValue]="principal.id">
+            {{ principal.name }} (limit
+            {{ principal.approvedLimit | currency: 'USD' : 'symbol' : '1.0-2' }})
+          </option>
+        }
+      }
+    </select>
+    @if (principals.error()) {
+      <span class="error" role="alert">
+        The principals could not be loaded.
+        <button type="button" (click)="principals.reload()">Try again</button>
+      </span>
+    }
+    <span class="error" id="principalId-error">{{ fieldError('principalId') }}</span>
+  </div>
+  <div class="field">
+    <label for="obligee">Obligee</label>
+    <input
+      id="obligee"
+      formControlName="obligee"
+      type="text"
+      maxlength="200"
+      aria-describedby="obligee-error"
+    />
+    <span class="error" id="obligee-error">{{ fieldError('obligee') }}</span>
+  </div>
+  <div class="field">
+    <label for="bondAmount">Bond amount ($)</label>
+    <input
+      id="bondAmount"
+      formControlName="bondAmount"
+      type="number"
+      step="0.01"
+      aria-describedby="bondAmount-error"
+    />
+    <span class="error" id="bondAmount-error">{{ fieldError('bondAmount') }}</span>
+  </div>
+  <div class="field">
+    <label for="premium">Premium ($)</label>
+    <input
+      id="premium"
+      formControlName="premium"
+      type="number"
+      step="0.01"
+      aria-describedby="premium-error"
+    />
+    <span class="error" id="premium-error">{{ fieldError('premium') }}</span>
+  </div>
+  <div class="field">
+    <label for="effectiveDate">Effective date</label>
+    <input
+      id="effectiveDate"
+      formControlName="effectiveDate"
+      type="date"
+      aria-describedby="effectiveDate-error"
+    />
+    <span class="error" id="effectiveDate-error">{{ fieldError('effectiveDate') }}</span>
+  </div>
+  <div class="field">
+    <label for="expiryDate">Expiry date</label>
+    <input
+      id="expiryDate"
+      formControlName="expiryDate"
+      type="date"
+      aria-describedby="expiryDate-error"
+    />
+    <span class="error" id="expiryDate-error">{{ fieldError('expiryDate') }}</span>
+  </div>
+
+  @if (apiErrors().length) {
+    <div class="api-errors" role="alert">
+      @for (message of apiErrors(); track message) {
+        <p>{{ message }}</p>
+      }
+    </div>
+  }
+
+  <div class="actions">
+    <button type="submit" class="button" [disabled]="saving()">
+      {{ saving() ? 'Saving…' : 'Save bond' }}
+    </button>
+    <a routerLink="/bonds">Cancel</a>
+  </div>
+</form>
