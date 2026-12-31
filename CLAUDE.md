@@ -86,6 +86,7 @@ For the expiring-bonds query, show how to view the execution plan before and aft
 - `dotnet-ef` is a local tool: run `dotnet tool restore` after cloning. Migrations live in `src/SuretyBondTracker.Data/Migrations`; run `dotnet ef` with `--project src/SuretyBondTracker.Data --startup-project src/SuretyBondTracker.Api`.
 - Functions: `func start` in `src/SuretyBondTracker.Functions` (Core Tools come from npm). Needs Azurite from `docker-compose.yml`, the user-secrets shared with the API, and this untracked `local.settings.json`:
   `{ "IsEncrypted": false, "Values": { "AzureWebJobsStorage": "UseDevelopmentStorage=true", "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated" } }`
+- Angular: `cd web && nvm use && npm start` (Node 24 from `web/.nvmrc`; the Functions tools stay on Node 22.16.0). `web/proxy.conf.json` sends `/api` to the local API on port 5010.
 - Keep EF Core packages and `dotnet-ef` on the same 10.x version. EF Core 11 exists, so always pin the version when installing.
 
 ## When the project is done
@@ -117,6 +118,6 @@ Help write:
 - [x] `EnableRetryOnFailure` in the API and the Function, because the free database pauses when idle
 - [x] API live on `app-bond-tracker-180f85` with sample data, limited to the owner's IP address
 - [x] Daily job live on `func-bond-tracker-180f85` (Flex Consumption, no Application Insights, so no logs in Azure)
-- [ ] GitHub Actions: `.github/workflows/deploy.yml` written; needs the Azure identity, the three GitHub secrets and a first successful run
-- [ ] Angular app
+- [x] GitHub Actions: `.github/workflows/deploy.yml` builds, tests and deploys on push to `main`
+- [ ] Angular app: project created in `web/`, then bond list, bond form, report page, hosting
 - [x] Weather sample removed
