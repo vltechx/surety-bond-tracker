@@ -70,13 +70,10 @@ For the expiring-bonds query, show how to view the execution plan before and aft
 ## Azure
 
 - Before creating anything: remind the owner to set a budget alert, and state the expected cost (should be $0 within free limits).
-- Prefer Azure CLI commands the owner can read and run.
-- At the end, show how to delete the resource group.
-- Everything is in `rg-bond-tracker`, region **West US 3**: the trial account can't create SQL databases in most other US regions, and has no F1 quota in Central US.
-- The server name and admin password are in `.env` (`AZURE_SQL_SERVER`, `AZURE_SQL_PASSWORD`). The admin login is `bondadmin`.
-- The SQL firewall rule `my-mac` holds the owner's IP address. Update it when the address changes.
-- The API's access restriction `my-mac` also holds the owner's IP address.
-- GitHub Actions signs in as the managed identity `id-github-deploy` (OIDC, no stored password). The repo uses GitHub's immutable subject format, which includes the owner and repo IDs.
+- Prefer Azure CLI commands the owner can read and run. At the end, show how to delete the resource group.
+- Everything is in `rg-bond-tracker`, region West US 3. The SQL server name and password are in `.env`.
+- Both the SQL firewall and the API only allow the owner's IP address. Update both when it changes.
+- GitHub Actions signs in with a managed identity (OIDC, no stored password).
 - The pipeline doesn't run migrations. Apply them to Azure by hand, before pushing code that needs them.
 
 ## Local environment
